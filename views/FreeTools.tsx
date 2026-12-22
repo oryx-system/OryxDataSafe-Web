@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useLanguage } from '../i18n';
 import { freeTools, toolReleases, latestToolRelease, githubReleaseDownloadUrl } from '../data/freeTools';
-import { modbusUserGuideUrl, toolGuides } from '../data/toolGuides';
+import { toolGuideLinks, toolGuides } from '../data/toolGuides';
 import './free-tools.css';
 
 function LatestDownload({ slug }: { slug: string }) {
@@ -35,6 +35,7 @@ export function FreeToolDetail({ slug }: { slug: string }) {
   const tool = freeTools.find(item => item.slug === slug);
   const releases = (toolReleases[slug] ?? []).filter(release => githubReleaseDownloadUrl(release.download));
   const guide = toolGuides[slug] ?? [];
+  const guideLink = toolGuideLinks[slug];
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     main.current?.focus({ preventScroll: true });
@@ -57,7 +58,7 @@ export function FreeToolDetail({ slug }: { slug: string }) {
           {section.paragraphs.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>)}
           {section.items && (section.ordered ? <ol>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ol> : <ul>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ul>)}
         </article>)}</div>
-        <p className="tool-guide-link"><a className="text-link" href={modbusUserGuideUrl}>{t('GitHub 상세 사용법 (한국어)')}<ArrowRight size={17} aria-hidden="true" /></a></p>
+        {guideLink && <p className="tool-guide-link"><a className="text-link" href={guideLink.url}>{t(guideLink.label)}<ArrowRight size={17} aria-hidden="true" /></a></p>}
       </div></section>}
       {tool && <section className="section" aria-labelledby="tool-changelog-heading"><div className="container tool-history">
         <details className="tool-history-details"><summary><h2 id="tool-changelog-heading">{t('변경 내역')}</h2></summary>

@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { freeTools, githubReleaseDownloadUrl, latestToolRelease, toolReleases, type ToolRelease } from '../data/freeTools';
-import { toolGuides } from '../data/toolGuides';
+import { toolGuideLinks, toolGuides } from '../data/toolGuides';
 import { freeToolTranslations } from '../i18n/freeTools';
 import { toolGuideTranslations } from '../i18n/toolGuides';
 
@@ -90,7 +90,7 @@ test('catalog, release notices and brief benefits have complete English and Russ
       ...(release.notice ? [release.notice] : []),
       ...release.changes.added, ...release.changes.improved, ...release.changes.fixed,
     ])).map(source => ({ source, translations: freeToolTranslations[source] })),
-    ...['사전 공개', '공식 릴리스 안내', releaseNoticeLabel, detailedGuideLabel].map(source => ({ source, translations: freeToolTranslations[source] })),
+    ...['사전 공개', '공식 릴리스 안내', releaseNoticeLabel, ...Object.values(toolGuideLinks).map(link => link.label)].map(source => ({ source, translations: freeToolTranslations[source] })),
   ];
   for (const { source, translations } of entries) for (const language of ['en', 'ru'] as const) {
     const translated = translations?.[language];
@@ -99,6 +99,17 @@ test('catalog, release notices and brief benefits have complete English and Russ
     expect(translated, `${language}: untranslated source`).not.toBe(source);
     expect(translated, `${language}: Korean fallback`).not.toMatch(/[가-힣]/);
   }
+});
+
+test('Oryx Remote links its own pinned installer, guide and source on GitHub', async ({ page }) => {
+  const release = latestToolRelease('oryx-remote')!;
+  await page.goto('/#free-tools/oryx-remote');
+  const detail = page.locator('.tool-detail');
+  await expect(detail.getByRole('heading', { level: 1, name: 'Oryx Remote', exact: true })).toBeVisible();
+  await expect(detail.locator('.tool-download a.button')).toHaveAttribute('href', release.download.url);
+  await expect(detail.locator('.tool-release-notice')).toHaveText(release.notice!);
+  await expect(detail.locator('.tool-guide-link a')).toHaveAttribute('href', toolGuideLinks['oryx-remote'].url);
+  await expectGuideFits(page);
 });
 
 // Synthetic metadata stays inside the test process and intercepted local responses.
@@ -202,6 +213,7 @@ test('free tools catalog and detail work across languages, history and narrow sc
     await page.evaluate(value => localStorage.setItem('oryx-language', value), language);
     await page.reload();
     const section = page.locator('#free-tools');
+    const card = section.locator('.tool-card').filter({ has: page.locator('a[href="#free-tools/modbus-check"]') });
     const menu = page.locator('.menu-trigger');
     if (await menu.isVisible()) {
       await menu.click();
@@ -211,14 +223,14 @@ test('free tools catalog and detail work across languages, history and narrow sc
       await page.locator('.desktop-nav a[href="#free-tools"]').click();
     }
     await expect(section.getByRole('heading', { name: labels[language].heading, exact: true })).toBeVisible();
-    await expect(section.locator('article')).toHaveCount(1);
+    await expect(section.locator('article')).toHaveCount(freeTools.length);
     await expect(section.locator('.tool-card').getByText(description, { exact: true })).toBeVisible();
-    await expectPublishedDownload(section, language);
+    await expectPublishedDownload(card, language);
     await expect(section.locator('a[href*="drive.google.com"]')).toHaveCount(0);
     const evidence = join(process.env.QA_EVIDENCE_DIR || 'review/free-tools-qa', 'screenshots');
     await mkdir(evidence, { recursive: true });
     await section.screenshot({ path: join(evidence, `${testInfo.project.name}-${language}-catalog.png`) });
-    await section.getByRole('link', { name: labels[language].detail }).click();
+    await card.getByRole('link', { name: labels[language].detail }).click();
     await expect(page).toHaveURL(/#free-tools\/modbus-check$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Modbus Check', exact: true })).toBeVisible();
     await expect(page.locator('.tool-lead')).toHaveText(description);
@@ -322,7 +334,7 @@ test('local release fixtures cover shared downloads, translated history and pend
     await page.goto('/#free-tools');
     await page.evaluate(value => localStorage.setItem('oryx-language', value), language);
     await page.reload();
-    const catalog = page.locator('#free-tools');
+    const catalog = page.locator('#free-tools').locator('.tool-card').filter({ has: page.locator('a[href="#free-tools/modbus-check"]') });
     await expect(catalog.getByRole('link', { name: labels[language].download, exact: true })).toHaveAttribute('href', releaseFixtures[0].download.url);
     await expect(catalog.locator('.tool-download')).toContainText('test-new');
     await expect(catalog.locator('.tool-release-notice')).toHaveCount(0);
@@ -383,7 +395,7 @@ test('live catalog links open the official release and download the verified rc.
   try {
     await page.addInitScript(() => localStorage.setItem('oryx-language', 'ko'));
     await page.goto('/#free-tools');
-    const catalog = page.locator('#free-tools');
+    const catalog = page.locator('#free-tools').locator('.tool-card').filter({ has: page.locator('a[href="#free-tools/modbus-check"]') });
     const catalogDownload = catalog.getByRole('link', { name: '최신 버전 다운로드', exact: true });
     await expect(catalogDownload).toHaveAttribute('href', publishedModbusRelease.download.url);
     evidence.catalogHref = await catalogDownload.getAttribute('href');
@@ -397,7 +409,7 @@ test('live catalog links open the official release and download the verified rc.
     const releaseLink = catalog.locator('.tool-download-actions').getByRole('link', { name: releaseNoticeLabel, exact: true });
     await expect(releaseLink).toHaveAttribute('href', publishedModbusRelease.releaseNotesUrl);
     evidence.releaseHref = await releaseLink.getAttribute('href');
-    await catalog.locator('.tool-card').screenshot({ path: join(evidenceRoot, 'live-user-download-catalog.png') });
+    await catalog.screenshot({ path: join(evidenceRoot, 'live-user-download-catalog.png') });
     evidence.screenshot = 'live-user-download-catalog.png';
     const [releaseResponse] = await Promise.all([
       page.waitForResponse(response => response.url() === publishedModbusRelease.releaseNotesUrl && response.request().isNavigationRequest(), { timeout: 45_000 }),

@@ -32,4 +32,11 @@ export const freeToolTranslations: Record<string, { en: string; ru: string }> = 
   '추가': { en: 'Added', ru: 'Добавлено' },
   '개선': { en: 'Improved', ru: 'Улучшено' },
   '수정': { en: 'Fixed', ru: 'Исправлено' },
+  "현장 PC 화면을 보며 지원하고, 그 PC에 연결된 PLC·터치까지 이어 주는 Windows용 원격 지원 프로그램입니다.": {"en": "A Windows remote support program for viewing a site PC's screen and reaching the PLCs and touch panels connected to it.", "ru": "Программа удалённой поддержки для Windows: просмотр экрана ПК на объекте и доступ к подключённым к нему ПЛК и сенсорным панелям."},
+  "원격 지원": {"en": "Remote support", "ru": "Удалённая поддержка"},
+  "미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.": {"en": "Unsigned EXE · Updates automatically · Obtain approval from your IT administrator before installing on a company PC.", "ru": "EXE без цифровой подписи · Автоматические обновления · Перед установкой на корпоративный ПК получите разрешение ИТ-администратора."},
+  "Windows x64용 첫 공개 설치 파일을 제공합니다.": {"en": "Provides the first public installer for Windows x64.", "ru": "Предоставляется первый общедоступный установщик для Windows x64."},
+  "원격 화면의 터널 버튼 한 번으로 PLC·터치에 연결합니다.": {"en": "Connects to PLCs and touch panels with a single tunnel button on the remote screen.", "ru": "Подключение к ПЛК и сенсорным панелям одной кнопкой туннеля на удалённом экране."},
+  "현장에서 허용하기 전에 두 번째 연결이 통과할 수 있던 문제를 수정했습니다.": {"en": "Fixes an issue where a second connection could pass before on-site approval.", "ru": "Исправлена ошибка, при которой второе подключение могло пройти до подтверждения на объекте."},
+  "GitHub 사용 안내와 소스 코드 (한국어)": {"en": "Usage guide and source code on GitHub (Korean)", "ru": "Руководство и исходный код на GitHub (на корейском)"},
 };

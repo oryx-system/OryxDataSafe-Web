@@ -31,6 +31,12 @@ export const freeTools: FreeTool[] = [
     category: '통신 점검',
     description: 'Excel에서 작성한 주소맵을 불러와 통신 확인과 기록으로 이어가는 BMS·MES 실무용 무료 도구입니다.',
   },
+  {
+    slug: 'oryx-remote',
+    name: 'Oryx Remote',
+    category: '원격 지원',
+    description: '현장 PC 화면을 보며 지원하고, 그 PC에 연결된 PLC·터치까지 이어 주는 Windows용 원격 지원 프로그램입니다.',
+  },
 ];
 
 /** Newest first. Publish only verified releases with an accessible file.
@@ -83,6 +89,23 @@ export const toolReleases: Record<string, ToolRelease[]> = {
           '편집용 XLSM의 Bit 0~15 직접 입력과 다중 워드 후속 행 보호, 일반 설명·비트 메타데이터 보존을 지원합니다.',
         ],
         fixed: [],
+      },
+    },
+  ],
+  'oryx-remote': [
+    {
+      version: '0.1.57',
+      releasedOn: '2026-12-22',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.57',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.57/OryxRemote-0.1.57-20261222-2037.exe',
+        sha256: '92d3c2745c36db79d4525ce57a2996779c1d6d77d1177e5953501650e38e576b',
+      },
+      changes: {
+        added: ['Windows x64용 첫 공개 설치 파일을 제공합니다.'],
+        improved: ['원격 화면의 터널 버튼 한 번으로 PLC·터치에 연결합니다.'],
+        fixed: ['현장에서 허용하기 전에 두 번째 연결이 통과할 수 있던 문제를 수정했습니다.'],
       },
     },
   ],
