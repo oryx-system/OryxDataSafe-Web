@@ -116,6 +116,24 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.59',
+      releasedOn: '2026-12-23',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.59',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.59/OryxRemote-0.1.59-20261223-1748.exe',
+        sha256: 'a1b55fb5dfd78e27900595aba5d7a1fcbfd7f73bf8924dee25640ab88c340fdc',
+      },
+      changes: {
+        added: [
+          "장비 터널에 '가상 랜카드' 스위치를 넣었습니다. 켜면 장비의 원래 IP를 그대로 넣어 쓰고, 장비 검색(UDP)과 FTP 전송도 현장 PC를 거쳐 갑니다. 양쪽 PC 모두 0.1.59 이상이어야 합니다.",
+          '가상 랜카드는 모의 장비로 시험했으며, 실제 터치 패널 제품에서는 아직 확인하지 않았습니다.',
+        ],
+        improved: [],
+        fixed: [],
+      },
+    },
+    {
       version: '0.1.58',
       releasedOn: '2026-12-23',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.58',
