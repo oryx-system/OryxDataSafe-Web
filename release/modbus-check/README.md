@@ -14,7 +14,7 @@ Modbus Check는 Excel에서 작성한 주소맵을 불러와 통신 확인과 �
 
 ## 5단계로 시작하기
 
-1. **설치:** 아래의 0.2.0-rc.11 사전 공개 설치 파일과 알려진 한계를 확인하고, 배포처·버전·SHA256을 대조한 뒤 설치합니다.
+1. **설치:** 아래의 0.2.0 설치 파일을 받아 배포처·버전·SHA256을 대조한 뒤 설치합니다.
 2. **설정하고 연결:** TCP의 IP·포트·Unit ID 또는 시리얼의 COM 포트·통신 조건을 확인하고 직접 연결합니다. 검색 결과를 채워 넣는 것만으로 자동 연결하지 않습니다.
 3. **작은 범위 읽기:** 의미를 아는 주소부터 적은 수량으로 읽습니다. 주소의 0/1 기준과 실제 PDU 주소, 자료형·워드 순서를 장비 주소표와 대조합니다.
 4. **기록과 트렌드 확인:** 필요한 읽기 기록을 시작하고 숫자형 값의 변화를 살펴봅니다. 브라우저 차트와 파일 기록의 상태를 각각 확인하세요. ASCII 문자열은 트렌드 대상에서 제외합니다.
@@ -22,18 +22,18 @@ Modbus Check는 Excel에서 작성한 주소맵을 불러와 통신 확인과 �
 
 ## 다운로드
 
-**0.2.0-rc.11은 사전 공개 시험판(prerelease)입니다.** 2026-10-22 05:19:28 UTC에 GitHub Releases에 공개됐습니다. [릴리스 설명과 첨부 자료](https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0-rc.11)를 읽은 뒤 사용하세요.
+**현재 버전은 0.2.0 정식 버전입니다.** 2026-12-23에 GitHub Releases에 공개됐습니다. [릴리스 설명과 첨부 자료](https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0)를 읽은 뒤 사용하세요.
 
-- [Windows x64 설치 파일 — ModbusCheck-0.2.0-rc.11-Setup-win-x64.exe](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0-rc.11/ModbusCheck-0.2.0-rc.11-Setup-win-x64.exe)
-- [공식 SHA256SUMS.txt](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0-rc.11/SHA256SUMS.txt)
+- [Windows x64 설치 파일 — ModbusCheck-0.2.0-Setup-win-x64.exe](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0/ModbusCheck-0.2.0-Setup-win-x64.exe)
+- [공식 SHA256SUMS.txt](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0/SHA256SUMS.txt)
 
 릴리스에 고지된 설치 파일의 SHA256:
 
 ```text
-dd63d97fba5b375dc942ad270b5043f57cfd61f6e6e2df9f43a08a40b281d185
+6c302b2b6c10089a479b93fc58d107ec410995b4defe6d31576beb03f2c43b77
 ```
 
-설치 EXE와 VBA는 미서명입니다. 공식 Node.js 24.22.1 보안 수정판을 포함합니다. 다른 PC의 기본 Office 환경과 조직별 매크로 정책은 미검증이며 일반 보안 알림은 그대로 적용됩니다. 기존 사용자 파일의 출처 표시를 제거하거나 전체 매크로 허용·신뢰 등록을 자동 수행하지 않습니다.
+공식 Node.js 24.24.0 보안 수정판을 포함합니다. 설치할 때 Windows가 게시자를 확인하라는 창을 띄울 수 있으니 위 SHA256과 대조한 뒤 설치하세요. 매크로 알림과 회사 보안 정책은 그대로 적용되며, 프로그램은 보안 설정을 바꾸지 않습니다.
 
 프로그램 소개는 [Oryx DataSafe 홈페이지](https://oryxdatasafe.co.kr/#free-tools/modbus-check)에서 확인할 수 있습니다. 설치본을 사용하기 전에는 [한국어 사용 가이드](USER_GUIDE.ko.md)를 읽어 주세요.
 

@@ -45,12 +45,34 @@ export const freeTools: FreeTool[] = [
  */
 export const toolReleases: Record<string, ToolRelease[]> = {
   'modbus-check': [
+    {
+      version: '0.2.0',
+      releasedOn: '2026-12-23',
+      releaseNotesUrl: 'https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0',
+      download: {
+        url: 'https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0/ModbusCheck-0.2.0-Setup-win-x64.exe',
+        sha256: '6c302b2b6c10089a479b93fc58d107ec410995b4defe6d31576beb03f2c43b77',
+      },
+      changes: {
+        added: [
+          '통신 설정 자동 검색을 제공합니다. 정한 범위 안에서 읽기 전용으로 찾습니다.',
+          '기록을 CSV와 Excel로 저장하고, 표에서 값을 눌러 바로 고칠 수 있습니다. 검토 창에서 확인한 뒤에만 장치에 씁니다.',
+        ],
+        improved: [
+          '그래프를 먼저 보여 주도록 기록·차트 화면을 정리했습니다.',
+          '공식 Node.js 24.24.0 보안 수정판을 포함합니다.',
+        ],
+        fixed: [
+          '결과가 빈칸인 수식이 있는 Excel 주소맵을 가져오지 못하던 문제를 고쳤습니다.',
+          '엑셀로 내보낸 값이 주소 형식대로 다시 들어오도록 고쳤습니다.',
+        ],
+      },
+    },
 {
       "version": "0.2.0-rc.11",
       "prerelease": true,
       "releasedOn": "2026-10-22",
       "releaseNotesUrl": "https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0-rc.11",
-      "notice": "사전 릴리스 · 미서명 EXE · 다른 PC 기본 Office 환경 미검증.",
       "download": {
             "url": "https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0-rc.11/ModbusCheck-0.2.0-rc.11-Setup-win-x64.exe",
             "sha256": "dd63d97fba5b375dc942ad270b5043f57cfd61f6e6e2df9f43a08a40b281d185"

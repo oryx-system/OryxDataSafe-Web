@@ -2,15 +2,15 @@
 
 Modbus Check는 Excel에서 작성한 주소맵을 불러와 통신 확인과 기록으로 이어가는 BMS·MES 실무용 무료 도구입니다. 이 가이드는 프로그램의 Excel 양식에 주소·자료형·설명·비트 설명을 준비하고, 미리보기·가져오기 후 실제 수신값을 확인해 트렌드와 CSV·Excel 기록으로 정리하는 방법을 안내합니다.
 
-현재 공개 버전은 **0.2.0-rc.11 사전 공개 시험판(prerelease)**입니다. [공식 릴리스](https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0-rc.11)는 2026-10-22 05:19:28 UTC에 게시됐습니다.
+현재 버전은 **0.2.0 정식 버전**입니다. [공식 릴리스](https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0)는 2026-12-23에 게시됐습니다.
 
-[Windows x64 설치 파일 — ModbusCheck-0.2.0-rc.11-Setup-win-x64.exe](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0-rc.11/ModbusCheck-0.2.0-rc.11-Setup-win-x64.exe)를 받고 [공식 SHA256SUMS.txt](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0-rc.11/SHA256SUMS.txt)와 대조하세요. 릴리스에 고지된 설치 파일의 SHA256은 다음과 같습니다.
+[Windows x64 설치 파일 — ModbusCheck-0.2.0-Setup-win-x64.exe](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0/ModbusCheck-0.2.0-Setup-win-x64.exe)를 받고 [공식 SHA256SUMS.txt](https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0/SHA256SUMS.txt)와 대조하세요. 릴리스에 고지된 설치 파일의 SHA256은 다음과 같습니다.
 
 ```text
-dd63d97fba5b375dc942ad270b5043f57cfd61f6e6e2df9f43a08a40b281d185
+6c302b2b6c10089a479b93fc58d107ec410995b4defe6d31576beb03f2c43b77
 ```
 
-설치 EXE와 VBA는 미서명입니다. 공식 Node.js 24.22.1 보안 수정판을 포함합니다. 다른 PC의 기본 Office 환경과 조직별 매크로 정책은 미검증이며 일반 보안 알림은 그대로 적용됩니다. 기존 사용자 파일의 출처 표시를 제거하거나 전체 매크로 허용·신뢰 등록을 자동 수행하지 않습니다.
+공식 Node.js 24.24.0 보안 수정판을 포함합니다. 설치할 때 Windows가 게시자를 확인하라는 창을 띄울 수 있으니 위 SHA256과 대조한 뒤 설치하세요. 매크로 알림과 회사 보안 정책은 그대로 적용되며, 프로그램은 보안 설정을 바꾸지 않습니다.
 
 ## 어떤 작업에 도움이 되나요?
 
@@ -22,7 +22,7 @@ dd63d97fba5b375dc942ad270b5043f57cfd61f6e6e2df9f43a08a40b281d185
 
 ## 5단계 시작 순서
 
-1. **설치:** 0.2.0-rc.11 사전 공개의 알려진 한계와 배포처·버전·SHA256을 확인하고 설치합니다.
+1. **설치:** 0.2.0의 배포처·버전·SHA256을 확인하고 설치합니다.
 2. **설정하고 직접 연결:** 장비 매뉴얼에 따라 TCP 또는 시리얼 통신 조건을 정하고 연결합니다. 검색 결과 반영은 자동 연결이 아닙니다.
 3. **작은 범위 읽기:** 의미를 아는 주소를 적은 수량으로 읽고 0/1 기준·PDU 주소·자료형·워드 순서를 대조합니다.
 4. **기록과 숫자 트렌드 확인:** 읽기 기록을 시작하고 숫자형 값의 변화를 확인합니다. 차트와 파일 기록의 상태를 각각 확인하세요.

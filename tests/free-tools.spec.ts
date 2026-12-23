@@ -15,14 +15,13 @@ const translateGuide = (source: string, language: 'ko' | 'en' | 'ru') => languag
 const translateFreeTool = (source: string, language: 'ko' | 'en' | 'ru') => language === 'ko' ? source : freeToolTranslations[source][language];
 // Pinned to the official release handoff; binary bytes are verified separately.
 const publishedModbusRelease = {
-  "version": "0.2.0-rc.11",
-  "releasedOn": "2026-10-22",
-  "prerelease": true,
-  "releaseNotesUrl": "https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0-rc.11",
-  "download": {
-    "url": "https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0-rc.11/ModbusCheck-0.2.0-rc.11-Setup-win-x64.exe",
-    "sha256": "dd63d97fba5b375dc942ad270b5043f57cfd61f6e6e2df9f43a08a40b281d185"
-  }
+  version: '0.2.0',
+  releasedOn: '2026-12-23',
+  releaseNotesUrl: 'https://github.com/oryx-system/ModbusCheck-Releases/releases/tag/v0.2.0',
+  download: {
+    url: 'https://github.com/oryx-system/ModbusCheck-Releases/releases/download/v0.2.0/ModbusCheck-0.2.0-Setup-win-x64.exe',
+    sha256: '6c302b2b6c10089a479b93fc58d107ec410995b4defe6d31576beb03f2c43b77',
+  },
 };
 
 async function expectPublishedDownload(scope: Locator, language: 'ko' | 'en' | 'ru') {
@@ -37,11 +36,9 @@ async function expectPublishedDownload(scope: Locator, language: 'ko' | 'en' | '
   ]);
   await expect(scope.locator(`.tool-download a[href="${publishedModbusRelease.releaseNotesUrl}"]`)).toHaveCount(1);
   await expect(scope.locator('.tool-download')).toContainText(publishedModbusRelease.version);
-  await expect(scope.locator('.tool-download')).toContainText(translateFreeTool('사전 공개', language));
+  await expect(scope.locator('.tool-download')).not.toContainText(translateFreeTool('사전 공개', language));
   await expect(scope.locator('.tool-download button')).toHaveCount(0);
-  const notice = latestToolRelease('modbus-check')!.notice!;
-  await expect(scope.locator('.tool-release-notice')).toHaveText(translateFreeTool(notice, language));
-  await expect(scope.locator('.tool-release-notice a')).toHaveCount(0);
+  await expect(scope.locator('.tool-release-notice')).toHaveCount(0);
   await expect(scope.locator('.tool-download a')).toHaveCount(2);
 }
 
@@ -168,12 +165,12 @@ test('only pinned GitHub release assets with SHA256 metadata enable downloads', 
   }
 });
 
-test('published rc.11 metadata matches the verified asset and invalid latest metadata stays pending', () => {
+test('published stable metadata matches the verified asset and invalid latest metadata stays pending', () => {
   const published = latestToolRelease('modbus-check')!;
   expect(published).toMatchObject(publishedModbusRelease);
   expect(githubReleaseDownloadUrl(published.download)).toBe(publishedModbusRelease.download.url);
-  expect(published.notice?.trim()).not.toBe('');
-  expect(published.notice).toEqual(expect.any(String));
+  expect(published.prerelease).toBeUndefined();
+  expect(published.notice).toBeUndefined();
   expect(latestToolRelease('unknown')).toBeUndefined();
   toolReleases['test-only'] = [];
   try {
@@ -242,7 +239,7 @@ test('free tools catalog and detail work across languages, history and narrow sc
     const releases = page.locator('.tool-releases > li');
     await expect(releases).toHaveCount(toolReleases['modbus-check'].length);
     await expect(releases.first().locator('h3')).toContainText(publishedModbusRelease.version);
-    await expect(releases.first().locator('h3')).toContainText(translateFreeTool('사전 공개', language));
+    await expect(releases.first().locator('h3')).toHaveText(publishedModbusRelease.version);
     await expect(releases.first().locator('time')).toHaveAttribute('datetime', publishedModbusRelease.releasedOn);
     await expect(releases.first().locator('.tool-checksum code')).toHaveText(publishedModbusRelease.download.sha256);
     await expect(releases.first().getByRole('link', { name: translateFreeTool('공식 릴리스 안내', language), exact: true })).toHaveAttribute('href', publishedModbusRelease.releaseNotesUrl);
@@ -376,7 +373,7 @@ test('local release fixtures cover shared downloads, translated history and pend
   expect(errors).toEqual([]);
 });
 
-test('live catalog links open the official release and download the verified rc.11 installer', async ({ page }, testInfo) => {
+test('live catalog links open the official release and download the verified stable installer', async ({ page }, testInfo) => {
   test.skip(process.env.E2E_BASE_URL !== 'https://oryxdatasafe.co.kr' || testInfo.project.name !== 'desktop-1440', 'Run one real user download only against the production domain in the desktop project.');
   test.setTimeout(120_000);
   const browserErrors: string[] = [];
@@ -438,7 +435,7 @@ test('live catalog links open the official release and download the verified rc.
     evidence.downloadFailure = await download.failure();
     await download.delete();
     expect(evidence.filename).toBe(new URL(publishedModbusRelease.download.url).pathname.split('/').at(-1));
-    expect(evidence.size).toBe(35_100_532);
+    expect(evidence.size).toBe(35_426_706);
     expect(evidence.sha256).toBe(publishedModbusRelease.download.sha256);
     expect(evidence.downloadFailure).toBeNull();
     expect(browserErrors).toEqual([]);
