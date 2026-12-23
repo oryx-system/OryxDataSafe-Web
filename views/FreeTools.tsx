@@ -52,11 +52,12 @@ export function FreeToolDetail({ slug }: { slug: string }) {
         {tool && <><p className="tool-lead">{t(tool.description)}</p><LatestDownload slug={slug} /></>}
       </div></header>
       {tool && guide.length > 0 && <section className="section" aria-labelledby="tool-guide-heading"><div className="container tool-guide">
-        <div className="section-heading"><h2 id="tool-guide-heading">{t('핵심 편의 기능')}</h2></div>
+        <div className="section-heading"><h2 id="tool-guide-heading">{t(guide.length > 1 ? '사용 방법' : '핵심 편의 기능')}</h2></div>
         <div className="tool-guide-sections">{guide.map(section => <article className="tool-guide-section" key={section.id} aria-labelledby={`tool-guide-${section.id}`}>
-          <span id={`tool-guide-${section.id}`} className="sr-only">{t(section.title)}</span>
+          {guide.length > 1 ? <h3 id={`tool-guide-${section.id}`}>{t(section.title)}</h3> : <span id={`tool-guide-${section.id}`} className="sr-only">{t(section.title)}</span>}
           {section.paragraphs.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>)}
           {section.items && (section.ordered ? <ol>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ol> : <ul>{section.items.map(item => <li key={item}>{t(item)}</li>)}</ul>)}
+          {section.images?.some(image => language === 'ko' || !image.koOnly) && <div className="tool-guide-images">{section.images.filter(image => language === 'ko' || !image.koOnly).map(image => <figure key={image.file}><img src={`/oryx-tunnel/${image.file}-${language === 'ko' ? 'ko' : 'en'}.webp`} alt={t(image.alt)} width={540} height={1080} loading="lazy" /><figcaption>{t(image.alt)}</figcaption></figure>)}</div>}
         </article>)}</div>
         {guideLink && <p className="tool-guide-link"><a className="text-link" href={guideLink.url}>{t(guideLink.label)}<ArrowRight size={17} aria-hidden="true" /></a></p>}
       </div></section>}

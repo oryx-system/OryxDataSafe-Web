@@ -74,7 +74,7 @@ test('catalog, release notices and brief benefits have complete English and Russ
     for (const section of sections) {
       expect(section.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
       expect(section.paragraphs.length + (section.items?.length ?? 0)).toBeGreaterThan(0);
-      for (const source of [section.title, ...section.paragraphs, ...(section.items ?? [])]) {
+      for (const source of [section.title, ...section.paragraphs, ...(section.items ?? []), ...(section.images ?? []).map(image => image.alt)]) {
         expect(source.trim()).not.toBe('');
         sources.add(source);
       }
@@ -106,6 +106,21 @@ test('Oryx Remote links its own pinned installer, guide and source on GitHub', a
   await expect(detail.locator('.tool-download a.button')).toHaveAttribute('href', release.download.url);
   await expect(detail.locator('.tool-release-notice')).toHaveText(release.notice!);
   await expect(detail.locator('.tool-guide-link a')).toHaveAttribute('href', toolGuideLinks['oryx-remote'].url);
+  await expectGuideFits(page);
+});
+
+test('Oryx Remote Tunnel page says the APK is temporary and shows the full guide', async ({ page }) => {
+  const release = latestToolRelease('oryx-remote-tunnel')!;
+  await page.goto('/#free-tools/oryx-remote-tunnel');
+  const detail = page.locator('.tool-detail');
+  await expect(detail.getByRole('heading', { level: 1, name: 'Oryx Remote Tunnel', exact: true })).toBeVisible();
+  await expect(detail.locator('.tool-download a.button')).toHaveAttribute('href', release.download.url);
+  await expect(detail.locator('.tool-release-notice')).toContainText('임시');
+  await expect(detail.locator('.tool-guide-section h3')).toHaveCount(toolGuides['oryx-remote-tunnel'].length);
+  for (const image of await detail.locator('.tool-guide-images img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(540);
+  }
   await expectGuideFits(page);
 });
 
