@@ -38,5 +38,6 @@ export const freeToolTranslations: Record<string, { en: string; ru: string }> = 
   "Windows x64용 첫 공개 설치 파일을 제공합니다.": {"en": "Provides the first public installer for Windows x64.", "ru": "Предоставляется первый общедоступный установщик для Windows x64."},
   "원격 화면의 터널 버튼 한 번으로 PLC·터치에 연결합니다.": {"en": "Connects to PLCs and touch panels with a single tunnel button on the remote screen.", "ru": "Подключение к ПЛК и сенсорным панелям одной кнопкой туннеля на удалённом экране."},
   "현장에서 허용하기 전에 두 번째 연결이 통과할 수 있던 문제를 수정했습니다.": {"en": "Fixes an issue where a second connection could pass before on-site approval.", "ru": "Исправлена ошибка, при которой второе подключение могло пройти до подтверждения на объекте."},
+  "설치 화면의 '자동 업데이트 끄기'와 'Windows 방화벽 끄기'를 기본 선택에서 뺐습니다. 필요한 PC에서만 직접 선택합니다.": {"en": "The installer no longer preselects turning off automatic updates or Windows Firewall. Select them only on PCs that need them.", "ru": "Отключение автоматических обновлений и брандмауэра Windows больше не выбрано в установщике по умолчанию. Выбирайте эти пункты только на тех ПК, где это нужно."},
   "GitHub 사용 안내와 소스 코드 (한국어)": {"en": "Usage guide and source code on GitHub (Korean)", "ru": "Руководство и исходный код на GitHub (на корейском)"},
 };

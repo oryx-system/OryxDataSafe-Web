@@ -94,6 +94,21 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.58',
+      releasedOn: '2026-12-23',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.58',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.58/OryxRemote-0.1.58-20261223-1206.exe',
+        sha256: 'e3bab3c03a539354c1f842791087ad8c9708f42a43abed67f8255bae01ebb9d3',
+      },
+      changes: {
+        added: [],
+        improved: ["설치 화면의 '자동 업데이트 끄기'와 'Windows 방화벽 끄기'를 기본 선택에서 뺐습니다. 필요한 PC에서만 직접 선택합니다."],
+        fixed: [],
+      },
+    },
+    {
       version: '0.1.57',
       releasedOn: '2026-12-22',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.57',
