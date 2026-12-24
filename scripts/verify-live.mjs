@@ -32,6 +32,9 @@ const report = {
   attempts: [],
 };
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+// Cloudflare removes its own email_off markers from HTML it serves; everything else must match exactly.
+const comparable = (relative, bytes) => /\.html$/.test(relative)
+  ? Buffer.from(bytes.toString('utf8').replace(/<!--\/?email_off-->/g, ''), 'utf8') : bytes;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function listFiles(directory, prefix = '') {
@@ -125,7 +128,7 @@ try {
     if (!assets.includes(reference.slice(1))) throw new Error(`Built index references a missing asset: ${reference}`);
   }
   const expected = await Promise.all(assets.map(async relative => {
-    const bytes = await readFile(path.join(dist, relative));
+    const bytes = comparable(relative, await readFile(path.join(dist, relative)));
     return { path: relative, bytes: bytes.length, sha256: hash(bytes) };
   }));
   report.expected = { cname, indexSha256: hash(indexBytes), metadata: expectedMetadata, indexReferences, assets: expected };
@@ -146,7 +149,8 @@ try {
       if (!errors.length) {
         for (const asset of expected) {
           const actual = await request(asset.path, attempt);
-          const matched = actual.evidence.status === 200 && actual.evidence.bytes === asset.bytes && actual.evidence.sha256 === asset.sha256;
+          const served = comparable(asset.path, actual.bytes);
+          const matched = actual.evidence.status === 200 && served.length === asset.bytes && hash(served) === asset.sha256;
           checks.push({ ...actual.evidence, expectedBytes: asset.bytes, expectedSha256: asset.sha256, matched });
           if (!matched) {
             errors.push(`Asset ${asset.path} returned HTTP ${actual.evidence.status} or differs in bytes/SHA-256.`);
