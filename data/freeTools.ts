@@ -122,6 +122,24 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.61',
+      releasedOn: '2026-12-24',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.61',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.61/OryxRemote-0.1.61-20261224-1149.exe',
+        sha256: '505130a3f2d7da5f41df0d3739e45939a117abc9ed958b0ae8a9a15413314780',
+      },
+      changes: {
+        added: ['그리기에서 원격 화면에 글자를 넣을 수 있습니다. 끌면 옮겨지고, 모서리를 끌면 크기가 바뀝니다. 양쪽 PC 모두 0.1.61 이상이어야 합니다.'],
+        improved: ["화면 문구의 '터치'를 'HMI'로 바꿨습니다."],
+        fixed: [
+          '양쪽 PC의 CapsLock 상태가 다를 때 원격으로 친 한글이 낱자로 풀리던 문제를 수정했습니다. 현장 PC가 0.1.61 이상이어야 합니다.',
+          '한글 입력 수정은 PC 한 대에서 시험했으며, 두 PC를 연결한 상태에서는 아직 확인하지 않았습니다.',
+        ],
+      },
+    },
+    {
       version: '0.1.59',
       releasedOn: '2026-12-23',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.59',
