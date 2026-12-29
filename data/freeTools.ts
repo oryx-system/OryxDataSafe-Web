@@ -122,6 +122,32 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.70',
+      releasedOn: '2026-12-29',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.70',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.70/OryxRemote-0.1.70-20261229-1212.exe',
+        sha256: 'd93228df94ac2dee013b8623e32820dfb3205dee8e05dd36372c9f2033e1cd3c',
+      },
+      changes: {
+        added: [
+          '장비 터널에서 HMI 화면(VNC)을 오릭스 안의 탭으로 볼 수 있습니다. 모의 장비로 시험했습니다.',
+          '한 원격 PC에서 복사한 파일을 다른 원격 PC에 바로 붙여넣을 수 있습니다.',
+          '원격 탭을 끌어 새 창으로 떼거나 합치고, 윈도우 키+화살표로 원격 창을 화면 옆에 붙일 수 있습니다.',
+        ],
+        improved: [
+          '파일 복사가 빨라졌습니다. 느린 회선에서 작은 파일이 많을 때 차이가 큽니다. 양쪽 PC 모두 0.1.68 이상이어야 합니다.',
+          '색 있는 글씨가 선명하게 보입니다. 양쪽 PC가 0.1.69 이상이고 충분히 빠르면 자동으로 켜집니다.',
+          '장비 터널의 접속 주소가 127.0.0.N에서 127.128.0.N으로 바뀌었습니다. PLC·HMI 프로그램에 넣어 둔 주소를 고쳐야 합니다.',
+        ],
+        fixed: [
+          '보안 프로그램이 새 파일을 막으면 업데이트 뒤 프로그램이 사라지던 문제를 수정했습니다. 이제 이전 버전이 그대로 남습니다.',
+          '업데이트가 시작되면 장비 터널을 먼저 닫습니다. 0.1.69 이하에서 업데이트할 때는 터널을 직접 닫아 주세요.',
+        ],
+      },
+    },
+    {
       version: '0.1.61',
       releasedOn: '2026-12-24',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.61',
