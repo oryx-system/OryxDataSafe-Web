@@ -122,6 +122,24 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.72',
+      releasedOn: '2026-12-30',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.72',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.72/OryxRemote-0.1.72-20261230-1331.exe',
+        sha256: '1a632406f970d1a703ad7b718eec0100d7b9ff111cefce39963139e64aa1db9c',
+      },
+      changes: {
+        added: ['원격 화면을 캡처하면 보고 있는 PC의 클립보드에도 그림으로 복사해, Ctrl+V로 바로 붙여넣을 수 있습니다. 보고 있는 PC만 0.1.72 이상이면 됩니다.'],
+        improved: ['원격 PC에서 복사한 파일을 미리 받아 두어 붙여넣을 때 기다리는 시간이 줄어듭니다. 합쳐서 1GB까지이며, 붙여넣는 PC가 0.1.71 이상이어야 합니다.'],
+        fixed: [
+          '작은 파일을 묶어 빨리 보내는 기능이 0.1.68~0.1.70에서 동작하지 않던 문제를 수정했습니다.',
+          '파일 붙여넣기와 캡처 복사는 PC 한 대에서 시험했으며, 두 PC를 연결한 상태에서는 아직 확인하지 않았습니다.',
+        ],
+      },
+    },
+    {
       version: '0.1.70',
       releasedOn: '2026-12-29',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.70',
