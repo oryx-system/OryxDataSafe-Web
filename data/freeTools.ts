@@ -122,6 +122,24 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.74',
+      releasedOn: '2026-12-30',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.74',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.74/OryxRemote-0.1.74-20261230-1636.exe',
+        sha256: '20553d86386cd04209c552d0ac29039d7ed1e66793766da6d668c9a85e4b9df8',
+      },
+      changes: {
+        added: ['원격 화면을 캡처하면 원격 PC에 저장된 것과 똑같은 원본 파일이 보고 있는 PC의 캡처 폴더에도 자동으로 저장됩니다. 설정의 캡처 탭에서 끌 수 있습니다.'],
+        improved: ['캡처 파일을 날짜 폴더로 나누어 저장합니다. 원격 PC도 0.1.73 이상이면 양쪽 모두 나뉩니다.'],
+        fixed: [
+          '장비 터널을 닫거나 프로그램을 꺼도 터널 입구가 풀리지 않을 수 있던 문제를 수정했습니다.',
+          '캡처 저장과 터널은 PC 한 대에서 시험했으며, 두 PC나 실제 장비를 연결한 상태에서는 아직 확인하지 않았습니다.',
+        ],
+      },
+    },
+    {
       version: '0.1.72',
       releasedOn: '2026-12-30',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.72',
