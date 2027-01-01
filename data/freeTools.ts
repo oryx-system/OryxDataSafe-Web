@@ -122,6 +122,21 @@ export const toolReleases: Record<string, ToolRelease[]> = {
   ],
   'oryx-remote': [
     {
+      version: '0.1.75',
+      releasedOn: '2027-01-01',
+      releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.75',
+      notice: '미서명 EXE · 자동 업데이트 · 회사 PC에는 전산 담당자의 승인을 받은 뒤 설치하세요.',
+      download: {
+        url: 'https://github.com/oryx-system/OryxRemote-Public/releases/download/v0.1.75/OryxRemote-0.1.75-20261231-1108.exe',
+        sha256: '34f1b67f40e6c908602e1bba0d50064da49bd76c0a84f4deef42454fa6e42006',
+      },
+      changes: {
+        added: ['녹화를 정지하면 원격 PC에 저장된 것과 똑같은 동영상 파일이 보고 있는 PC의 캡처 폴더에도 자동으로 저장됩니다. 다 받지 못한 파일은 다음에 접속할 때 이어서 받습니다. 두 PC가 모두 0.1.75 이상이어야 합니다.'],
+        improved: ['녹화 파일도 캡처처럼 날짜 폴더로 나누어 저장합니다.', '녹화 복사는 PC 한 대에서 시험했으며, 서로 다른 두 PC와 한 시간이 넘는 녹화에서는 아직 확인하지 않았습니다.'],
+        fixed: [],
+      },
+    },
+    {
       version: '0.1.74',
       releasedOn: '2026-12-30',
       releaseNotesUrl: 'https://github.com/oryx-system/OryxRemote-Public/releases/tag/v0.1.74',
